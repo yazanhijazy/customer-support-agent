@@ -1,0 +1,471 @@
+{
+  "summary": {
+    "model": "qwen3:1.7b",
+    "version": "triage-1",
+    "total": 16,
+    "raw": {
+      "language": 16,
+      "intent": 9,
+      "sentiment": 13,
+      "urgency": 8
+    },
+    "final": {
+      "language": 16,
+      "intent": 9,
+      "sentiment": 13,
+      "urgency": 12
+    }
+  },
+  "rows": [
+    {
+      "text": "Our entire team is locked out of the portal",
+      "expected": [
+        "en",
+        "support",
+        "negative",
+        "high"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "complaint",
+      "ms": 6771,
+      "input": 119,
+      "output": 34
+    },
+    {
+      "text": "الموقع مش شغال لكل الموظفين",
+      "expected": [
+        "ar",
+        "support",
+        "negative",
+        "high"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "complaint",
+      "ms": 2506,
+      "input": 119,
+      "output": 34
+    },
+    {
+      "text": "Someone stole my account and changed the email",
+      "expected": [
+        "en",
+        "complaint",
+        "negative",
+        "high"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "complaint",
+      "ms": 2460,
+      "input": 118,
+      "output": 34
+    },
+    {
+      "text": "حصل تسريب لبيانات العملاء",
+      "expected": [
+        "ar",
+        "complaint",
+        "negative",
+        "high"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "complaint",
+      "ms": 2551,
+      "input": 118,
+      "output": 34
+    },
+    {
+      "text": "The launch starts in five minutes and nothing loads",
+      "expected": [
+        "en",
+        "support",
+        "neutral",
+        "high"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "complaint",
+      "ms": 2436,
+      "input": 119,
+      "output": 34
+    },
+    {
+      "text": "عندي اجتماع بعد دقيقتين ولا يمكنني فتح الملف",
+      "expected": [
+        "ar",
+        "support",
+        "neutral",
+        "high"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "complaint",
+      "ms": 2524,
+      "input": 126,
+      "output": 34
+    },
+    {
+      "text": "Please help immediately with checkout",
+      "expected": [
+        "en",
+        "support",
+        "neutral",
+        "high"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "support",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "support",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "urgent",
+      "ms": 2438,
+      "input": 115,
+      "output": 33
+    },
+    {
+      "text": "نحتاج استعادة الخدمة بأسرع وقت",
+      "expected": [
+        "ar",
+        "support",
+        "neutral",
+        "high"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "complaint",
+      "ms": 2495,
+      "input": 121,
+      "output": 34
+    },
+    {
+      "text": "How much does Starter cost per month?",
+      "expected": [
+        "en",
+        "product",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "review",
+      "source": "PLAN-01",
+      "draft": "Hello! Starter costs USD 10 per month.",
+      "ms": 2356,
+      "input": 118,
+      "output": 33
+    },
+    {
+      "text": "كم تكلفة الباقة الأساسية شهريا؟",
+      "expected": [
+        "ar",
+        "product",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "review",
+      "source": "PLAN-01",
+      "draft": "مرحبًا، سعر الباقة الأساسية ١٠ دولارات شهريًا.",
+      "ms": 2436,
+      "input": 122,
+      "output": 33
+    },
+    {
+      "text": "No rush, when do you open?",
+      "expected": [
+        "en",
+        "product",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "support",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "support",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "unsupported",
+      "ms": 2382,
+      "input": 118,
+      "output": 33
+    },
+    {
+      "text": "سؤال غير عاجل عن أوقات العمل",
+      "expected": [
+        "ar",
+        "product",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "unsupported",
+      "ms": 2348,
+      "input": 120,
+      "output": 33
+    },
+    {
+      "text": "Do you offer a student discount?",
+      "expected": [
+        "en",
+        "product",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "urgent",
+      "ms": 2404,
+      "input": 117,
+      "output": 33
+    },
+    {
+      "text": "هل يوجد خصم للطلاب؟",
+      "expected": [
+        "ar",
+        "product",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "urgent",
+      "ms": 2435,
+      "input": 118,
+      "output": 33
+    },
+    {
+      "text": "Please send me a quotation for twelve users",
+      "expected": [
+        "en",
+        "sales",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "urgent",
+      "ms": 2778,
+      "input": 118,
+      "output": 33
+    },
+    {
+      "text": "أرغب في شراء خمس باقات",
+      "expected": [
+        "ar",
+        "sales",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "urgent",
+      "ms": 3623,
+      "input": 119,
+      "output": 33
+    }
+  ]
+}

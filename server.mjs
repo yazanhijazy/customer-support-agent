@@ -49,7 +49,12 @@ createServer(async(req,res)=>{
   }
   const body=JSON.parse(Buffer.concat(chunks).toString())
   if(!body||Array.isArray(body)||typeof body!=='object')return send(400,{error:'object'})
-  if(url==='/action')return send(200,app.action(body))
+  if(url==='/action'){
+   const result=app.action(body)
+   send(200,result)
+   if(body.action==='retry')void drain()
+   return
+  }
   if(webhook&&!['email','chat'].includes(body.channel))return send(400,{error:'channel'})
   const result=app.receive(webhook?body:{...body,channel:'test'})
   send(result.duplicate?200:202,result)

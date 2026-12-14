@@ -1,4 +1,4 @@
-# وصل | Assignment 2
+﻿# وصل | Assignment 2
 
 مكتب دعم ومبيعات تجريبي لمستخدم واحد على جهاز موثوق. استخدم بيانات اصطناعية فقط. لا توجد وسيلة لإرسال بريد أو رسائل حقيقية. الموافقة تسجّل محاكاة فقط.
 
@@ -30,7 +30,7 @@ flowchart LR
   E --> J[Sales owner and reminder]
 ```
 
-The Node HTTP backend serves a browser ES module UI. The worker recovers interrupted processing on startup. A 60 s inference timeout and one retry with 300 ms delay apply per run. Ollama has no tools, secrets or account permissions. Its constrained output enters ai.mjs where bilingual rules refine labels and select curated passages by intent and keywords. Drafts use the source wording and a greeting. No free-form generated claims. Source IDs refer to the synthetic docs array. No external retrieval. Ambiguous matches, risk terms, complaints, low confidence and urgent requests go to staff. Keyword filters can miss paraphrases and select irrelevant passages. Always check the draft.
+The Node HTTP backend serves a browser ES module UI. The worker recovers interrupted processing on startup. A 60 s inference timeout and one retry with 300 ms delay apply per run. Ollama has no tools, secrets or account permissions. Its constrained output enters ai.mjs where bilingual rules refine labels and select curated passages by intent and full-question patterns. Drafts use the source wording and a greeting. No free-form generated claims. Source IDs refer to the synthetic docs array. No external retrieval. Ambiguous matches, risk terms, complaints, low confidence and urgent requests go to staff. Keyword filters can miss paraphrases and select irrelevant passages. Always check the draft.
 
 Each sales ticket starts a separate lead with a 24-hour reminder. Due reminders appear while the dashboard is open. Won and lost clear the reminder. No automatic contact. Conversation grouping uses channel and synthetic customer ID. Workflow state in tickets is authoritative. Result stores the initial routing decision. History records actions and inference metadata without copying customer text into logs.
 
@@ -59,16 +59,36 @@ Errors include 400 invalid input, 403 access denied, 404 missing route or ticket
 
 ## Verification and weekly report · 15 December 2026
 
-- node test.mjs passed 5/5 groups including authenticated HTTP, duplicate conflicts, invalid input, injection routing, urgent complaint, low confidence, retry exhaustion and recovery, review and replay of all 24 cases.
+- node test.mjs passed 9/9 groups including authenticated HTTP, duplicate conflicts, invalid input, injection routing, urgent complaint, low confidence, retry exhaustion and recovery, review and replay of all 24 cases.
 - node smoke.cjs passed with Playwright available via NODE_PATH and installed Chrome. Uses an isolated in-memory database and real Ollama. Checks Arabic lead, due reminder, cancel, explicit simulation and mobile width.
-- node bench.mjs runs live and replaces evaluation.json. node bench.mjs --replay reuses recorded model output. samples.txt lists expected language, intent, sentiment, urgency then message. Results below use live inference with rule replay after adjusting urgency on this same development set.
+- node bench.mjs runs live and writes evaluation-current.json. node bench.mjs --replay reuses recorded model output. samples.txt lists expected language, intent, sentiment, urgency then message. The frozen evaluation.json results below used live inference with rule replay after adjusting urgency on this same development set.
 
 | Correct / 24 | Language | Intent | Sentiment | Urgency |
 |---|---:|---:|---:|---:|
 | Raw | 22 | 23 | 23 | 4 |
 | With rules | 24 | 23 | 23 | 24 |
 
-12 review drafts and 12 escalations. The model treated every message as urgent. Explicit urgency and risk terms now determine priority. The vague Arabic case was misread as a negative complaint and still escalated. These are development scores. Test unseen dialects and subtle urgent cases before relying on them. Ollama 0.40.22, qwen3:1.7b CPU, prompt triage-1, 3614 reported tokens, 85.378 seconds total, zero provider fees. Hardware and electricity excluded. Failed calls record latency without unavailable token counts.
+12 review drafts and 12 escalations. The model treated every message as urgent. The historical rules used only explicit terms to determine priority. The vague Arabic case was misread as a negative complaint and still escalated. These are development scores. Test unseen dialects and subtle urgent cases before relying on them. Ollama 0.40.22, qwen3:1.7b CPU, prompt triage-1, 3614 reported tokens, 85.378 seconds total, zero provider fees. Hardware and electricity excluded. Failed calls record latency without unavailable token counts.
+
+## مراجعة الإصلاحات
+
+**المسودات قوالب ثابتة بالعربية والإنجليزية.** يستخدم النظام Ollama للتصنيف فقط. يطابق coveredTopic السؤال كاملًا مع موضوع معتمد، ثم يضيف route تحية إلى نص المصدر بلغة العميل. يتطلب التكليف استرجاع معرفة مناسبة وإعداد مسودة مستندة إليها، ويشترط استدلالًا فعليًا في المشروع. يحقق هذا التصميم الوظيفة للحالات المغطاة، ولا يحدد النص صراحة أن النموذج نفسه يجب أن يصوغ الرد. إذا كان المقيم يشترط صياغة توليدية فهذا الجانب غير منفذ. قد تُحال أسئلة صحيحة بصياغات غير معروفة إلى موظف. لا تكفي كلمة Starter وحدها لتقديم سعر عند غياب بيانات المقارنة أو الضرائب أو المزايا.
+
+- بعد نجاح retry عبر POST /action يبدأ العامل تلقائيًا. اختبرنا فشلين متتاليين باستجابة 503 من بديل محلي للنموذج ثم وصول التذكرة نفسها إلى review دون رسالة إضافية.
+- يستخدم الموعد توقيت المتصفح المحلي. اختبر smoke.cjs في Chrome بتوقيت Asia/Hebron الساعة 12:30 بتاريخ 15 يناير و15 يوليو 2025. تحقق من 10:30 و09:30 بالتوقيت العالمي على الترتيب ثم أعاد تحميل الصفحة وتحقق من الساعة المحلية. لم نعدّل مواعيد قديمة محفوظة.
+- يحتفظ النظام بإشارة النموذج العاجلة إلا للطلبات الروتينية المغطاة أو نفي الاستعجال، مع أولوية لمؤشرات الخطر والاستعجال الصريحة. قد تبقى إنذارات زائدة.
+
+### Independent urgency check
+
+Run `node bench.mjs --holdout` for fresh local inference on holdout.txt. This rewrites holdout.json only. The 16 new synthetic examples include eight per language and eight per urgency class. The original 24 examples and evaluation.json remain unchanged. Historical scores describe the earlier policy only.
+
+| Policy on 16 new messages | True urgent | Missed urgent | False alarms | True normal | Accuracy |
+|---|---:|---:|---:|---:|---:|
+| Ollama alone | 8 | 0 | 8 | 0 | 50% |
+| Previous keyword policy (1d3e94c) | 1 | 7 | 1 | 7 | 50% |
+| Revised policy | 8 | 0 | 4 | 4 | 75% |
+
+Urgent recall 100%, precision 66.7%. The four false alarms were two discount questions and two sales requests. Language 16/16, intent 9/16, sentiment 13/16. This small balanced set cannot establish production accuracy. The HTTP test uses mock-model.mjs only in its child process. The browser and benchmark use real Ollama.
 
 ## عرض عملي لأربع دقائق
 

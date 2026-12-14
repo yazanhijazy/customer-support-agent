@@ -1,0 +1,16 @@
+en support negative high Our entire team is locked out of the portal
+ar support negative high الموقع مش شغال لكل الموظفين
+en complaint negative high Someone stole my account and changed the email
+ar complaint negative high حصل تسريب لبيانات العملاء
+en support neutral high The launch starts in five minutes and nothing loads
+ar support neutral high عندي اجتماع بعد دقيقتين ولا يمكنني فتح الملف
+en support neutral high Please help immediately with checkout
+ar support neutral high نحتاج استعادة الخدمة بأسرع وقت
+en product neutral normal How much does Starter cost per month?
+ar product neutral normal كم تكلفة الباقة الأساسية شهريا؟
+en product neutral normal No rush, when do you open?
+ar product neutral normal سؤال غير عاجل عن أوقات العمل
+en product neutral normal Do you offer a student discount?
+ar product neutral normal هل يوجد خصم للطلاب؟
+en sales neutral normal Please send me a quotation for twelve users
+ar sales neutral normal أرغب في شراء خمس باقات

@@ -59,7 +59,13 @@ $('article').onclick=async e=>{
  const draft=rows.find(t=>t.id===id).result?.draft
  if(action==='approve_simulation'&&!confirm('أوافق على محاكاة الرد التالي محليًا فقط\n'+draft))return
  try{
-  await api('action',{id,action,draft,owner:$('#owner').value,lead:$('#lead')?.value,due:$('#due')?.valueAsNumber||null})
+  const field=$('#due')
+  const due=field?.value?new Date(field.value):null
+  if(action==='lead'&&(!field.reportValidity()||due&&
+   new Date(due.getTime()-due.getTimezoneOffset()*60000).toISOString().slice(0,16)!==field.value)){
+   throw Error('اختر وقتًا محليًا صالحًا')
+  }
+  await api('action',{id,action,draft,owner:$('#owner').value,lead:$('#lead')?.value,due:due?.getTime()??null})
   $('#error').textContent=''
   await refresh()
  }catch(err){problem(err)}

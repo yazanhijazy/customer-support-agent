@@ -9,7 +9,7 @@ async function smoke(){
  try{
   await once(app.stdout,'data')
   browser=await chromium.launch({channel:'chrome',headless:true})
-  const p=await browser.newPage()
+  const p=await browser.newPage({timezoneId:'Asia/Hebron'})
   p.setDefaultTimeout(90000)
   p.on('pageerror',console.error)
   await p.goto('http://127.0.0.1:43220')
@@ -17,8 +17,16 @@ async function smoke(){
   await p.fill('textarea','أريد شراء الباقة الأساسية')
   await p.click('form button:first-of-type')
   await p.waitForSelector('.draft')
-  await p.fill('#due','2025-01-01T12:00')
-  await p.click('[data-action=lead]')
+  for(const [local,utc] of [['2025-07-15T12:30','2025-07-15T09:30Z'],['2025-01-15T12:30','2025-01-15T10:30Z']]){
+   await p.fill('#due',local)
+   const saved=p.waitForResponse(r=>r.url().endsWith('/action'))
+   await p.click('[data-action=lead]')
+   const response=await saved
+   assert.equal(response.status(),200)
+   assert.equal(response.request().postDataJSON().due,Date.parse(utc))
+   await p.reload()
+   assert.equal(await p.inputValue('#due'),local)
+  }
   await p.waitForSelector('aside .warn')
   p.once('dialog',d=>d.dismiss())
   await p.click('.primary')

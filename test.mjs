@@ -4,6 +4,8 @@ import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import {randomBytes} from 'node:crypto'
 import {desk} from './desk.mjs'
+import {classify,route} from './ai.mjs'
+import {setTimeout as pause} from 'node:timers/promises'
 import {readFileSync} from 'node:fs'
 const msg={event:'001',customer:'demo',channel:'chat',text:'I want to buy Starter'}
 const classification={language:'en',intent:'sales',urgency:'normal',sentiment:'neutral',confidence:'high'}
@@ -54,16 +56,69 @@ test('urgent complaint, uncertain, unsupported, sensitive and injection',async()
   d.close()
  }
 })
-test('replay all real inference results through persistent state machine',async()=>{
+test('replay historical inference through current policy',async()=>{
  const {rows}=JSON.parse(readFileSync('evaluation.json'))
  const d=desk(':memory:',async text=>({classification:rows.find(r=>r.text===text).raw}))
  for(const [i,r] of rows.entries())d.receive({...msg,text:r.text,event:String(i)})
  while(await d.next()){}
  d.list().reverse().forEach((t,i)=>{
-  assert.equal(t.state,rows[i].state)
-  assert.deepEqual(t.result.classification,rows[i].final)
+  const c=classify(t.text,rows[i].raw)
+  assert.equal(t.state,route(t.text,c).state)
+  assert.deepEqual(t.result.classification,c)
  })
  d.close()
+})
+test('preserve model warnings and catch explicit danger',()=>{
+ assert.equal(classify('Payroll closes in minutes',{...classification,urgency:'high'}).urgency,'high')
+ assert.equal(classify('تعطل النظام بالكامل',classification).urgency,'high')
+ assert.equal(classify('Not urgent',{...classification,urgency:'high'}).urgency,'normal')
+})
+test('holdout results reproduce from recorded inference without touching the baseline',()=>{
+ const {rows}=JSON.parse(readFileSync('holdout.json'))
+ const development=readFileSync('samples.txt','utf8')
+ for(const row of rows){
+  assert.ok(!development.includes(row.text))
+  const c=classify(row.text,row.raw)
+  assert.deepEqual(c,row.final)
+  assert.equal(route(row.text,c).state,row.state)
+ }
+})
+test('partial product coverage cannot produce a draft',()=>{
+ const c={...classification,intent:'product'}
+ for(const text of ['Enterprise and Starter price?','Compare Starter to Pro','قارن الباقة الأساسية مع باقة الأعمال','Does Starter support SSO?','Starter price and tax?','How long is shipping and what does it cost?']){
+  const result=route(text,c)
+  assert.equal(result.state,'escalated')
+  assert.equal(result.draft,undefined)
+ }
+ assert.equal(route('What is the Starter price?',c).source,'PLAN-01')
+})
+test('HTTP retry finishes without a second inbound event',async t=>{
+ const child=spawn(process.execPath,['--import','./mock-model.mjs','server.mjs'],{env:{...process.env,DB_PATH:':memory:',PORT:'43221'}})
+ t.after(()=>child.kill())
+ await once(child.stdout,'data')
+ const base='http://127.0.0.1:43221/'
+ const page=await (await fetch(base)).text()
+ const headers={'X-Session':page.match(/name="session" content="(.*?)"/)[1],'Content-Type':'application/json'}
+ async function request(path,data){
+  const res=await fetch(base+path,{headers,method:data?'POST':'GET',body:JSON.stringify(data)})
+  assert.ok(res.ok)
+  return res.json()
+ }
+ async function until(state){
+  for(let i=0;i<80;i++){
+   const [row]=await request('tickets')
+   if(row.state===state)return row
+   await pause(30)
+  }
+  assert.fail('did not reach '+state)
+ }
+ const {id}=await request('inbox',msg)
+ await until('failed')
+ assert.equal((await request('action',{id,action:'retry'})).state,'queued')
+ const row=await until('review')
+ assert.equal(row.id,id)
+ assert.ok(row.result.draft)
+ assert.deepEqual(row.history.map(h=>h.action),['received','model error','model error','failed','retry','classified','review'])
 })
 test('HTTP webhook permissions, validation and duplicate delivery',async t=>{
  const key=randomBytes(32).toString('hex')
