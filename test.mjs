@@ -4,12 +4,29 @@ import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import {randomBytes} from 'node:crypto'
 import {desk} from './desk.mjs'
-import {classify,route} from './ai.mjs'
+import {classify,route,reviewComplaint} from './ai.mjs'
 import {setTimeout as pause} from 'node:timers/promises'
 import {readFileSync} from 'node:fs'
 const msg={event:'001',customer:'demo',channel:'chat',text:'I want to buy Starter'}
 const classification={language:'en',intent:'sales',urgency:'normal',sentiment:'neutral',confidence:'high'}
 const mock=async()=>({classification})
+test('review is bounded, counts usage and only changes complaint to support',async()=>{
+ const base={classification,input:20,output:5}
+ assert.equal(await reviewComplaint('sample',base,()=>assert.fail()),base)
+ const initial={...base,classification:{...classification,intent:'complaint'}}
+ for(const intent of ['product','support','complaint','unknown','sales']){
+  let calls=0
+  const result=await reviewComplaint('sample',initial,async(text,prompt)=>{
+   calls++
+   assert.equal(prompt,'triage-3')
+   return {...base,classification:{...classification,intent,urgency:'high'}}
+  })
+  assert.equal(calls,1)
+  assert.equal(result.input+result.output,50)
+  assert.deepEqual(result.classification,{...classification,intent:intent==='support'?'support':'complaint'})
+  assert.equal(initial.classification.intent,'complaint')
+ }
+})
 test('deduplication, lead reminder and explicit exact approval',async()=>{
  const d=desk(':memory:',mock)
  assert.throws(()=>d.receive({...msg,text:' '}))

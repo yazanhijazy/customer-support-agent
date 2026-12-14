@@ -24,6 +24,6 @@ Ollama qwen3:1.7b, temperature 0, thinking disabled. Each arm runs sequentially 
 
 ## Reproduction
 
-- Rebuild archived reports offline with `node intent-report.mjs --first` and `node intent-report.mjs`.
+- Rebuild archived reports offline with `node intent-report.mjs --first`, `node intent-report.mjs --validation` or `node intent-report.mjs` (confirmation). Use the same selection flag for live inference. Raw V4 is the two-prompt decision before existing application rules. V1 is the first pass. Review records store the second response where applicable. Per-case V4 totals include first-pass tokens and latency.
 - Repeat local inference with `node intent-bench.mjs` then `node intent-report.mjs --rerun`. Add `--first` to both commands for experiment one. Reruns use separate *-rerun.json files. Archived results stay intact.
 - Use `node test.mjs` for software regression checks only. Passing workflow tests provides no estimate of classifier accuracy.

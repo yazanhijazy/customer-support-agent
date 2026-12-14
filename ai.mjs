@@ -1,4 +1,4 @@
-export const model='qwen3:1.7b', version='triage-3'
+export const model='qwen3:1.7b', version='triage-4'
 const labels={
  language:['ar','en'],intent:['sales','product','complaint','support','unknown'],
  sentiment:['neutral','negative','positive'],urgency:['normal','high'],confidence:['low','high']
@@ -25,7 +25,11 @@ support: any technical malfunction, access issue or instructions for using a ser
 If something is not working, choose support even when frustrated or urgent, unless seeking redress. How to perform a task = support. What is offered = product. Asking to proceed with an order = sales.
 unknown and low confidence if unclear. Neutral unless praise or dissatisfaction. High urgency for emergencies, urgent requests or severe complaints.`
 export async function infer(text,promptVersion=version){
- if(!['triage-1','triage-2',version].includes(promptVersion))throw Error('Unknown prompt')
+ if(promptVersion===version){
+  const baseline=await infer(text,'triage-1')
+  return reviewComplaint(text,baseline)
+ }
+ if(!['triage-1','triage-2','triage-3'].includes(promptVersion))throw Error('Unknown prompt')
  const prompt=promptVersion==='triage-1'?original:promptVersion==='triage-2'?revised:current
  const r=await fetch('http://127.0.0.1:11434/api/chat',{method:'POST',redirect:'error',
  signal:AbortSignal.timeout(60000),headers:{'Content-Type':'application/json'},
@@ -35,6 +39,13 @@ export async function infer(text,promptVersion=version){
  const data=await r.json(), obj=JSON.parse(data.message.content)
  if(Object.keys(obj).length!==format.required.length || !format.required.every(k=>labels[k].includes(obj[k]))) throw Error('schema')
  return {classification:obj,input:data.prompt_eval_count,output:data.eval_count}
+}
+export async function reviewComplaint(text,baseline,call=infer){
+ if(baseline.classification.intent!=='complaint')return baseline
+ const review=await call(text,'triage-3')
+ const classification={...baseline.classification}
+ if(review.classification.intent==='support')classification.intent='support'
+ return {classification,review,input:baseline.input+review.input,output:baseline.output+review.output}
 }
 export function classify(text,raw){
  const c={...raw,language:/[ء-ي]/.test(text)?'ar':'en'}

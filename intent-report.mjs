@@ -2,7 +2,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 const first=process.argv.includes('--first')
-const prefix=first?'intent':'validation'
+const prefix=first?'intent':process.argv.includes('--validation')?'validation':'confirmation'
 const rerun=process.argv.includes('--rerun')
 const source=prefix+(rerun?'-rerun':'-results')+'.json'
 const {rows,versions,model,sha256}=JSON.parse(readFileSync(source))
@@ -11,7 +11,7 @@ assert.equal(createHash('sha256').update(frozen).digest('hex'),sha256)
 assert.equal(rows.map(r=>[r.expected,r.language,r.text].join(' ')).join('\n'),frozen)
 const classes=['support','complaint','product','sales']
 const predictions=[...classes,'unknown']
-const lines=['# Intent comparison', '',model+' · '+rows.length+' synthetic cases · labels frozen in '+(first?'6ab281c':'8e69301')+'.',
+const lines=['# Intent comparison', '',model+' · '+rows.length+' synthetic cases · labels frozen in '+(first?'6ab281c':prefix==='validation'?'8e69301':'41ac530')+'.',
  'Rows are expected classes. Columns are predictions. Unknown counts as an error. Raw measures prompt output. Final includes unchanged application rules.',
  '', 'See INTENT.md for definitions and '+source+' for the complete inference records.','','## Accuracy','',
  '| Stage | Prompt | Correct | Arabic | English | Macro F1 |','|---|---|---|---|---|---|']

@@ -2,6 +2,14 @@
 
 مكتب دعم ومبيعات تجريبي لمستخدم واحد على جهاز موثوق. استخدم بيانات اصطناعية فقط. لا توجد وسيلة لإرسال بريد أو رسائل حقيقية. الموافقة تسجّل محاكاة فقط.
 
+## تقييم نوع الطلب
+
+يستخدم النظام triage-4. إذا توقّع التصنيف الأول شكوى، يراجع النموذج الرسالة بتعليمات ثنائية اللغة تميّز طلب المساعدة التقنية عن الاعتراض أو طلب التعويض. التعديل المسموح به في هذه الخطوة هو تحويل الشكوى إلى دعم فقط. تبقى قواعد التطبيق السابقة كما هي. مهلة 60 ثانية لكل استدعاء، وقد تعاد المرحلة كاملة مرة واحدة عند الفشل.
+
+على 24 رسالة جديدة ثُبّتت تسمياتها قبل التشغيل في 41ac530، ارتفعت الدقة من 16/24 إلى 18/24. صُحّحت أربع حالات دعم، لكن شكويين حقيقيتين صُنّفتا دعمًا. تحتاج هذه الحالات إلى انتباه المراجع. بقيت خمسة أخطاء بالعربية وخطأ بالإنجليزية. العينة صغيرة واصطناعية. تطلبت المراجعة 11 استدعاء إضافيًا، وارتفع مجموع الرموز من 3754 إلى 6992 والزمن من 70.6 إلى 102.7 ثانية محليًا للمجموعة كلها.
+
+[المصفوفات والأخطاء](confirmation-report.md) · [التعريفات والتجارب وإعادة التشغيل](INTENT.md) · [الاستجابات المسجلة](confirmation-results.json)
+
 ## التشغيل من PowerShell
 
 يتطلب Node.js 24 وOllama مع النموذج المحلي qwen3:1.7b. لا يلزم تثبيت حزم للتطبيق. افتح هذا المجلد وشغّل نسخة واحدة فقط.
@@ -59,7 +67,7 @@ Errors include 400 invalid input, 403 access denied, 404 missing route or ticket
 
 ## Verification and weekly report · 15 December 2026
 
-- node test.mjs passed 9/9 groups including authenticated HTTP, duplicate conflicts, invalid input, injection routing, urgent complaint, low confidence, retry exhaustion and recovery, review and replay of all 24 cases.
+- node test.mjs covers authenticated HTTP, duplicate conflicts, invalid input, injection routing, urgent complaint, low confidence, retry exhaustion and recovery, bounded complaint review and replay of the original 24 cases.
 - node smoke.cjs passed with Playwright available via NODE_PATH and installed Chrome. Uses an isolated in-memory database and real Ollama. Checks Arabic lead, due reminder, cancel, explicit simulation and mobile width.
 - node bench.mjs runs live and writes evaluation-current.json. node bench.mjs --replay reuses recorded model output. samples.txt lists expected language, intent, sentiment, urgency then message. The frozen evaluation.json results below used live inference with rule replay after adjusting urgency on this same development set.
 

@@ -49,7 +49,8 @@ export function desk(path,run=infer){
     continue
    }
    const {classification,input,output}=answer
-   log(id,'classified',{...meta,ms:Date.now()-start,input,output})
+   log(id,'classified',{...meta,ms:Date.now()-start,input,output,
+    prompts:answer.review?['triage-1','triage-3']:['triage-1']})
    const c=classify(text,classification)
    result={...route(text,c),classification:c}
    break

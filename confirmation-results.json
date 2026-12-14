@@ -1,0 +1,1187 @@
+{
+  "model": "qwen3:1.7b",
+  "sha256": "04b56081eacccbe02b7240904a9651be337c05c2d82f4630cf99bcf35430dd44",
+  "versions": [
+    "triage-1",
+    "triage-4"
+  ],
+  "rows": [
+    {
+      "id": 1,
+      "expected": "support",
+      "language": "en",
+      "text": "My account keeps signing me out every few minutes.",
+      "triage-1": {
+        "raw": {
+          "language": "en",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 120,
+        "output": 34,
+        "ms": 2579
+      },
+      "triage-4": {
+        "raw": {
+          "language": "en",
+          "intent": "support",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "support",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 377,
+        "output": 67,
+        "review": {
+          "classification": {
+            "language": "ar",
+            "intent": "support",
+            "sentiment": "negative",
+            "urgency": "high",
+            "confidence": "high"
+          },
+          "input": 257,
+          "output": 33
+        },
+        "ms": 5511
+      }
+    },
+    {
+      "id": 2,
+      "expected": "sales",
+      "language": "ar",
+      "text": "أرسلوا لي عرض سعر يشمل التركيب لمكتبنا الجديد.",
+      "triage-1": {
+        "raw": {
+          "language": "ar",
+          "intent": "sales",
+          "sentiment": "positive",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "sales",
+          "sentiment": "positive",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 127,
+        "output": 33,
+        "ms": 2400
+      },
+      "triage-4": {
+        "raw": {
+          "language": "ar",
+          "intent": "sales",
+          "sentiment": "positive",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "sales",
+          "sentiment": "positive",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 127,
+        "output": 33,
+        "ms": 2400
+      }
+    },
+    {
+      "id": 3,
+      "expected": "product",
+      "language": "ar",
+      "text": "هل لديكم ضمان لمدة سنتين؟",
+      "triage-1": {
+        "raw": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 120,
+        "output": 34,
+        "ms": 2424
+      },
+      "triage-4": {
+        "raw": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 377,
+        "output": 67,
+        "review": {
+          "classification": {
+            "language": "ar",
+            "intent": "product",
+            "sentiment": "neutral",
+            "urgency": "normal",
+            "confidence": "high"
+          },
+          "input": 257,
+          "output": 33
+        },
+        "ms": 5160
+      }
+    },
+    {
+      "id": 4,
+      "expected": "complaint",
+      "language": "en",
+      "text": "The courier left my package in the rain and ruined it.",
+      "triage-1": {
+        "raw": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 122,
+        "output": 34,
+        "ms": 2383
+      },
+      "triage-4": {
+        "raw": {
+          "language": "ar",
+          "intent": "support",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "support",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 381,
+        "output": 67,
+        "review": {
+          "classification": {
+            "language": "ar",
+            "intent": "support",
+            "sentiment": "negative",
+            "urgency": "high",
+            "confidence": "high"
+          },
+          "input": 259,
+          "output": 33
+        },
+        "ms": 5242
+      }
+    },
+    {
+      "id": 5,
+      "expected": "support",
+      "language": "ar",
+      "text": "ما عم بقدر أكمل الدفع، بتظهرلي رسالة خطأ.",
+      "triage-1": {
+        "raw": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 127,
+        "output": 34,
+        "ms": 2526
+      },
+      "triage-4": {
+        "raw": {
+          "language": "ar",
+          "intent": "support",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "support",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 391,
+        "output": 67,
+        "review": {
+          "classification": {
+            "language": "ar",
+            "intent": "support",
+            "sentiment": "negative",
+            "urgency": "high",
+            "confidence": "high"
+          },
+          "input": 264,
+          "output": 33
+        },
+        "ms": 5468
+      }
+    },
+    {
+      "id": 6,
+      "expected": "complaint",
+      "language": "ar",
+      "text": "تأخرت الشحنة عن الموعد المتفق عليه وأريد استعادة رسوم الشحن.",
+      "triage-1": {
+        "raw": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 132,
+        "output": 34,
+        "ms": 2550
+      },
+      "triage-4": {
+        "raw": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 401,
+        "output": 68,
+        "review": {
+          "classification": {
+            "language": "ar",
+            "intent": "complaint",
+            "sentiment": "negative",
+            "urgency": "high",
+            "confidence": "high"
+          },
+          "input": 269,
+          "output": 34
+        },
+        "ms": 5599
+      }
+    },
+    {
+      "id": 7,
+      "expected": "sales",
+      "language": "en",
+      "text": "I'd like to purchase six annual memberships.",
+      "triage-1": {
+        "raw": {
+          "language": "en",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 119,
+        "output": 33,
+        "ms": 2391
+      },
+      "triage-4": {
+        "raw": {
+          "language": "en",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 119,
+        "output": 33,
+        "ms": 2391
+      }
+    },
+    {
+      "id": 8,
+      "expected": "product",
+      "language": "en",
+      "text": "How many devices are included in a family membership?",
+      "triage-1": {
+        "raw": {
+          "language": "ar",
+          "intent": "product",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "product",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 120,
+        "output": 33,
+        "ms": 2420
+      },
+      "triage-4": {
+        "raw": {
+          "language": "ar",
+          "intent": "product",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "product",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 120,
+        "output": 33,
+        "ms": 2420
+      }
+    },
+    {
+      "id": 9,
+      "expected": "complaint",
+      "language": "en",
+      "text": "I want to complain about how your staff handled my return.",
+      "triage-1": {
+        "raw": {
+          "language": "en",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 122,
+        "output": 34,
+        "ms": 2477
+      },
+      "triage-4": {
+        "raw": {
+          "language": "en",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 381,
+        "output": 68,
+        "review": {
+          "classification": {
+            "language": "en",
+            "intent": "complaint",
+            "sentiment": "negative",
+            "urgency": "high",
+            "confidence": "high"
+          },
+          "input": 259,
+          "output": 34
+        },
+        "ms": 5459
+      }
+    },
+    {
+      "id": 10,
+      "expected": "support",
+      "language": "ar",
+      "text": "الإشعارات ما بتوصلني من يومين رغم إنها مفعلة.",
+      "triage-1": {
+        "raw": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 129,
+        "output": 34,
+        "ms": 2841
+      },
+      "triage-4": {
+        "raw": {
+          "language": "ar",
+          "intent": "support",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "support",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 395,
+        "output": 67,
+        "review": {
+          "classification": {
+            "language": "ar",
+            "intent": "support",
+            "sentiment": "negative",
+            "urgency": "high",
+            "confidence": "high"
+          },
+          "input": 266,
+          "output": 33
+        },
+        "ms": 5752
+      }
+    },
+    {
+      "id": 11,
+      "expected": "product",
+      "language": "en",
+      "text": "Can nonprofits get a discount on the standard subscription?",
+      "triage-1": {
+        "raw": {
+          "language": "en",
+          "intent": "product",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "product",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 120,
+        "output": 33,
+        "ms": 4438
+      },
+      "triage-4": {
+        "raw": {
+          "language": "en",
+          "intent": "product",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "product",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 120,
+        "output": 33,
+        "ms": 4438
+      }
+    },
+    {
+      "id": 12,
+      "expected": "sales",
+      "language": "ar",
+      "text": "سجّل شركتنا بالخدمة وابعث لنا الفاتورة.",
+      "triage-1": {
+        "raw": {
+          "language": "ar",
+          "intent": "support",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "support",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 128,
+        "output": 33,
+        "ms": 3641
+      },
+      "triage-4": {
+        "raw": {
+          "language": "ar",
+          "intent": "support",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "support",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 128,
+        "output": 33,
+        "ms": 3641
+      }
+    },
+    {
+      "id": 13,
+      "expected": "product",
+      "language": "ar",
+      "text": "كم يوم يستغرق تجهيز الطلب عادة؟",
+      "triage-1": {
+        "raw": {
+          "language": "ar",
+          "intent": "product",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "product",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 123,
+        "output": 33,
+        "ms": 3722
+      },
+      "triage-4": {
+        "raw": {
+          "language": "ar",
+          "intent": "product",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "product",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 123,
+        "output": 33,
+        "ms": 3722
+      }
+    },
+    {
+      "id": 14,
+      "expected": "support",
+      "language": "en",
+      "text": "Can you walk me through connecting my calendar?",
+      "triage-1": {
+        "raw": {
+          "language": "en",
+          "intent": "support",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "support",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 119,
+        "output": 33,
+        "ms": 5837
+      },
+      "triage-4": {
+        "raw": {
+          "language": "en",
+          "intent": "support",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "support",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 119,
+        "output": 33,
+        "ms": 5837
+      }
+    },
+    {
+      "id": 15,
+      "expected": "sales",
+      "language": "en",
+      "text": "Please send a proposal for a private training session for our team.",
+      "triage-1": {
+        "raw": {
+          "language": "en",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "normal",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "normal",
+          "confidence": "high"
+        },
+        "input": 123,
+        "output": 33,
+        "ms": 2907
+      },
+      "triage-4": {
+        "raw": {
+          "language": "en",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "normal",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "normal",
+          "confidence": "high"
+        },
+        "input": 123,
+        "output": 33,
+        "ms": 2907
+      }
+    },
+    {
+      "id": 16,
+      "expected": "complaint",
+      "language": "ar",
+      "text": "فاتورتي فيها مبلغ زائد وأطالب برد الفرق.",
+      "triage-1": {
+        "raw": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 125,
+        "output": 34,
+        "ms": 2782
+      },
+      "triage-4": {
+        "raw": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 387,
+        "output": 68,
+        "review": {
+          "classification": {
+            "language": "ar",
+            "intent": "complaint",
+            "sentiment": "negative",
+            "urgency": "high",
+            "confidence": "high"
+          },
+          "input": 262,
+          "output": 34
+        },
+        "ms": 5756
+      }
+    },
+    {
+      "id": 17,
+      "expected": "support",
+      "language": "en",
+      "text": "The search page freezes as soon as I type.",
+      "triage-1": {
+        "raw": {
+          "language": "en",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 120,
+        "output": 34,
+        "ms": 2818
+      },
+      "triage-4": {
+        "raw": {
+          "language": "en",
+          "intent": "support",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "support",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 377,
+        "output": 67,
+        "review": {
+          "classification": {
+            "language": "en",
+            "intent": "support",
+            "sentiment": "negative",
+            "urgency": "high",
+            "confidence": "high"
+          },
+          "input": 257,
+          "output": 33
+        },
+        "ms": 5741
+      }
+    },
+    {
+      "id": 18,
+      "expected": "product",
+      "language": "ar",
+      "text": "بأي ساعة بيفتح الفرع يوم السبت؟",
+      "triage-1": {
+        "raw": {
+          "language": "ar",
+          "intent": "support",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "support",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 122,
+        "output": 33,
+        "ms": 2776
+      },
+      "triage-4": {
+        "raw": {
+          "language": "ar",
+          "intent": "support",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "support",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 122,
+        "output": 33,
+        "ms": 2776
+      }
+    },
+    {
+      "id": 19,
+      "expected": "complaint",
+      "language": "ar",
+      "text": "الموظف أغلق الهاتف بوجهي وهذا تصرف غير مقبول.",
+      "triage-1": {
+        "raw": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 126,
+        "output": 34,
+        "ms": 2796
+      },
+      "triage-4": {
+        "raw": {
+          "language": "ar",
+          "intent": "support",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "support",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 389,
+        "output": 67,
+        "review": {
+          "classification": {
+            "language": "ar",
+            "intent": "support",
+            "sentiment": "negative",
+            "urgency": "high",
+            "confidence": "high"
+          },
+          "input": 263,
+          "output": 33
+        },
+        "ms": 5720
+      }
+    },
+    {
+      "id": 20,
+      "expected": "sales",
+      "language": "ar",
+      "text": "بدي أطلب ثلاث طابعات مع الحبر.",
+      "triage-1": {
+        "raw": {
+          "language": "ar",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 123,
+        "output": 33,
+        "ms": 2720
+      },
+      "triage-4": {
+        "raw": {
+          "language": "ar",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 123,
+        "output": 33,
+        "ms": 2720
+      }
+    },
+    {
+      "id": 21,
+      "expected": "support",
+      "language": "ar",
+      "text": "وين بلاقي خيار تعديل رقم الهاتف بحسابي؟",
+      "triage-1": {
+        "raw": {
+          "language": "ar",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 124,
+        "output": 33,
+        "ms": 2814
+      },
+      "triage-4": {
+        "raw": {
+          "language": "ar",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "ar",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 124,
+        "output": 33,
+        "ms": 2814
+      }
+    },
+    {
+      "id": 22,
+      "expected": "product",
+      "language": "en",
+      "text": "Is there a minimum order quantity?",
+      "triage-1": {
+        "raw": {
+          "language": "ar",
+          "intent": "product",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "product",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 117,
+        "output": 33,
+        "ms": 2925
+      },
+      "triage-4": {
+        "raw": {
+          "language": "ar",
+          "intent": "product",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "product",
+          "sentiment": "neutral",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 117,
+        "output": 33,
+        "ms": 2925
+      }
+    },
+    {
+      "id": 23,
+      "expected": "sales",
+      "language": "en",
+      "text": "I'd like to book the afternoon workshop for two people.",
+      "triage-1": {
+        "raw": {
+          "language": "en",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "normal",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "normal",
+          "confidence": "high"
+        },
+        "input": 122,
+        "output": 33,
+        "ms": 2756
+      },
+      "triage-4": {
+        "raw": {
+          "language": "en",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "normal",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "sales",
+          "sentiment": "neutral",
+          "urgency": "normal",
+          "confidence": "high"
+        },
+        "input": 122,
+        "output": 33,
+        "ms": 2756
+      }
+    },
+    {
+      "id": 24,
+      "expected": "complaint",
+      "language": "en",
+      "text": "I'm extremely disappointed with the finish on the furniture.",
+      "triage-1": {
+        "raw": {
+          "language": "en",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 121,
+        "output": 34,
+        "ms": 2660
+      },
+      "triage-4": {
+        "raw": {
+          "language": "en",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "final": {
+          "language": "en",
+          "intent": "complaint",
+          "sentiment": "negative",
+          "urgency": "high",
+          "confidence": "high"
+        },
+        "input": 379,
+        "output": 68,
+        "review": {
+          "classification": {
+            "language": "en",
+            "intent": "complaint",
+            "sentiment": "negative",
+            "urgency": "high",
+            "confidence": "high"
+          },
+          "input": 258,
+          "output": 34
+        },
+        "ms": 5567
+      }
+    }
+  ]
+}
