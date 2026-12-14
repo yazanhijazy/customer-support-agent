@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="session" content="SESSION_TOKEN">
+<title>وصل | مركز الدعم</title><link rel="stylesheet" href="/style.css">
+<header><strong>وصل</strong> / مركز الدعم والمبيعات <small>محلي • محاكاة فقط</small></header>
+<main>
+<div class="line"><h1>صندوق الوارد</h1><button id="add">＋ رسالة تجريبية</button></div>
+<p id="error" role="alert"></p>
+<section id="metrics"></section>
+<nav id="tabs"></nav>
+<div class="grid"><aside></aside><article></article></div>
+</main>
+<dialog><form><h2>إضافة رسالة اصطناعية</h2>
+<label>معرّف العميل التجريبي<input name="customer" required pattern="[A-Za-z0-9_-]{1,48}" value="demo-01"></label>
+<label>الرسالة<textarea required name="text" maxlength="1200" dir="auto" placeholder="ما سعر الباقة الأساسية؟"></textarea></label>
+<button>إضافة للوارد</button> <button type="button" id="cancel">إلغاء</button></form></dialog>
+<script src="/ui.js" type="module"></script></html>
