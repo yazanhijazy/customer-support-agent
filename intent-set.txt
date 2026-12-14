@@ -1,0 +1,24 @@
+support en My dashboard stays blank after the update.
+product ar هل تشمل الباقة مساحة تخزين إضافية؟
+complaint en I was billed twice and want my money back.
+sales ar جهزوا لي فاتورة لعشرين مستخدمًا لنبدأ هذا الأسبوع.
+product en Is there a reduced rate for charities?
+support ar كل ما أحاول أرفع صورة التطبيق بسكر.
+sales en Please activate a paid monthly subscription for our branch.
+complaint ar دفعت مقابل التوصيل السريع والطلب وصل بعد أسبوع، هذا غير مقبول.
+sales en Can you prepare a formal estimate for fifty licenses?
+complaint ar أطالب بتعويض عن الضرر الذي سببه موظفكم.
+support en I need to export my contacts before noon but the button is greyed out.
+product ar ما هي طرق الدفع المتاحة عندكم؟
+complaint en The agent was rude and I want to file a formal grievance.
+product en Does your app work on tablets?
+support ar كيف أنقل بياناتي إلى جهاز جديد؟
+sales ar أريد الاشتراك بالخطة السنوية، أرسلوا رابط الدفع.
+product en What days is the showroom open?
+support en Where can I change the language of my existing workspace?
+complaint ar وصلتني سماعات تالفة وأريد استرجاع المبلغ.
+sales ar ممكن ترسلوا تسعيرة مخصصة لفريق من ثلاثين شخص؟
+support ar انقطعت الخدمة في فرعنا ونحتاج إعادتها الآن.
+sales en Reserve three units for me and send the invoice.
+product ar هل عندكم فترة تجريبية مجانية قبل التسجيل؟
+complaint en This is the third missed delivery and I'm very disappointed.
