@@ -80,7 +80,7 @@ Errors include 400 invalid input, 403 access denied, 404 missing route or ticket
 
 ### Independent urgency check
 
-Run `node bench.mjs --holdout` for fresh local inference on holdout.txt. This rewrites holdout.json only. The 16 new synthetic examples include eight per language and eight per urgency class. The original 24 examples and evaluation.json remain unchanged. Historical scores describe the earlier policy only.
+Run `node bench.mjs --holdout` for fresh local inference on holdout.txt. This writes holdout-current.json and preserves holdout.json. The 16 synthetic examples include eight per language and eight per urgency class. The original 24 examples and evaluation.json remain unchanged. Historical scores describe the earlier policy only.
 
 | Policy on 16 new messages | True urgent | Missed urgent | False alarms | True normal | Accuracy |
 |---|---:|---:|---:|---:|---:|

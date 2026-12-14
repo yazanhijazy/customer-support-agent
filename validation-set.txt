@@ -1,0 +1,24 @@
+product en Are international deliveries available?
+support ar مش قادر أفتح حسابي من المتصفح.
+sales en I'd like to place an order for four monitors.
+complaint ar الخدمة كانت سيئة جدًا وأطالب بإرجاع نقودي.
+support en The verification email never arrives when I try to sign in.
+product ar هل تقدمون أسعارًا خاصة للجامعات؟
+complaint en You shipped the wrong size twice. I want a refund.
+sales ar احجزوا لي مقعدين في الدورة القادمة لو سمحتم.
+support ar كيف أضيف زميل إلى مساحة العمل؟
+product en Is the annual fee inclusive of tax?
+sales ar نحتاج عرضًا ماليًا باسم الشركة لمئة رخصة.
+complaint en I'm unhappy with the quality of the packaging.
+product ar هل تتوفر الخدمة في نابلس؟
+complaint ar قدمت طلب إلغاء وما زلتم تخصمون من رصيدي، أريد تعويضًا.
+support en How do I remove a team member from my account?
+sales en Please quote a bundle of laptops for my department.
+complaint en My parcel arrived with a cracked screen.
+sales ar بدي أشتري جهازين، كيف أتمم الطلب؟
+product en What is your cancellation policy?
+support ar الصفحة بتعلق عند حفظ التعديلات، ساعدوني بسرعة.
+sales en Sign us up for the premium tier starting next month.
+product ar هل يمكن استخدام البرنامج من دون إنترنت؟
+support en Our app crashes whenever we print a receipt.
+complaint ar أريد تقديم شكوى على أسلوب السائق في التعامل معي.
