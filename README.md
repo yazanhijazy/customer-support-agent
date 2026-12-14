@@ -1,0 +1,82 @@
+# وصل | Assignment 2
+
+مكتب دعم ومبيعات تجريبي لمستخدم واحد على جهاز موثوق. استخدم بيانات اصطناعية فقط. لا توجد وسيلة لإرسال بريد أو رسائل حقيقية. الموافقة تسجّل محاكاة فقط.
+
+## التشغيل من PowerShell
+
+يتطلب Node.js 24 وOllama مع النموذج المحلي qwen3:1.7b. لا يلزم تثبيت حزم للتطبيق. افتح هذا المجلد وشغّل نسخة واحدة فقط.
+
+```powershell
+ollama list
+node --env-file-if-exists=.env server.mjs --demo
+```
+
+افتح http://127.0.0.1:3210 وانتظر معالجة ثماني رسائل بالتتابع. استخدم Ctrl+C للإيقاف واحذف الخيار --demo لتجنب إضافة الأمثلة عند التشغيل. تبقى البيانات السابقة محفوظة في desk.db. لا تشغّل نسختين على نفس القاعدة. المجلد داخل OneDrive وقد تتم مزامنته.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[Webhook / Test inbox] --> B[Validate and deduplicate]
+  B --> C[(SQLite queue and audit)]
+  C --> D[Local Ollama JSON]
+  D --> E[Rules and bilingual FAQ]
+  D -->|Two failures| F[Manual retry]
+  F --> C
+  E -->|Risk or missing evidence| G[Staff review and close]
+  E -->|Single match| H[Cited draft]
+  H --> G
+  H -->|Explicit approval| I[Simulated outcome]
+  E --> J[Sales owner and reminder]
+```
+
+The Node HTTP backend serves a browser ES module UI. The worker recovers interrupted processing on startup. A 60 s inference timeout and one retry with 300 ms delay apply per run. Ollama has no tools, secrets or account permissions. Its constrained output enters ai.mjs where bilingual rules refine labels and select curated passages by intent and keywords. Drafts use the source wording and a greeting. No free-form generated claims. Source IDs refer to the synthetic docs array. No external retrieval. Ambiguous matches, risk terms, complaints, low confidence and urgent requests go to staff. Keyword filters can miss paraphrases and select irrelevant passages. Always check the draft.
+
+Each sales ticket starts a separate lead with a 24-hour reminder. Due reminders appear while the dashboard is open. Won and lost clear the reminder. No automatic contact. Conversation grouping uses channel and synthetic customer ID. Workflow state in tickets is authoritative. Result stores the initial routing decision. History records actions and inference metadata without copying customer text into logs.
+
+## API
+
+Loopback only. The local page obtains an in-memory session token in its meta tag and passes X-Session on dashboard requests. Reload after restart. Anyone with local access can open the desk. Do not expose through a proxy or share with untrusted users. Webhook bearer credentials cannot approve. To enable a known webhook key, create .env once in a fresh checkout and keep it private.
+
+```powershell
+$key = node -p "require('node:crypto').randomBytes(32).toString('hex')"
+if (!(Test-Path .env)) { "WEBHOOK_KEY=$key" | Set-Content .env -Encoding ascii }
+# Restart the server with --env-file-if-exists=.env in another terminal
+$body = @{channel='chat';event='evt-1';customer='demo-42';text='What is the Starter price?'} | ConvertTo-Json
+Invoke-RestMethod http://127.0.0.1:3210/webhook -Method Post -Headers @{Authorization="Bearer $key"} -ContentType application/json -Body $body
+```
+
+If .env exists, use its original key. Without a configured key the server generates an ephemeral secret. JSON POST bodies are limited to 8192 bytes. IDs and owner accept 1–48 ASCII letters, digits, hyphen or underscore. Text requires 1–1200 characters.
+
+| Endpoint | Input and result |
+|---|---|
+| POST /webhook | Bearer key. email or chat mock channel, event, customer, text. 202 returns id and duplicate=false. Identical channel/event retry returns 200 and duplicate=true. Changed payload returns 409. |
+| POST /inbox | Session. Same fields except channel is forced to test. |
+| GET /tickets | Session. Array with state, owner, lead, due, result and history. Classification contains language, intent, sentiment, urgency and confidence. Times are Unix milliseconds. |
+| POST /action | Session. Numeric id and action. Returns id and state. assign requires owner. lead requires lead (new/contacted/won/lost) and due (milliseconds or null). retry for failed, escalate for review, resolve for escalated. approve_simulation requires review and the exact current draft after human confirmation. |
+
+Errors include 400 invalid input, 403 access denied, 404 missing route or ticket, 409 invalid transition, 413 oversized request, 415 wrong content type and 500 internal failure.
+
+## Verification and weekly report · 15 December 2026
+
+- node test.mjs passed 5/5 groups including authenticated HTTP, duplicate conflicts, invalid input, injection routing, urgent complaint, low confidence, retry exhaustion and recovery, review and replay of all 24 cases.
+- node smoke.cjs passed with Playwright available via NODE_PATH and installed Chrome. Uses an isolated in-memory database and real Ollama. Checks Arabic lead, due reminder, cancel, explicit simulation and mobile width.
+- node bench.mjs runs live and replaces evaluation.json. node bench.mjs --replay reuses recorded model output. samples.txt lists expected language, intent, sentiment, urgency then message. Results below use live inference with rule replay after adjusting urgency on this same development set.
+
+| Correct / 24 | Language | Intent | Sentiment | Urgency |
+|---|---:|---:|---:|---:|
+| Raw | 22 | 23 | 23 | 4 |
+| With rules | 24 | 23 | 23 | 24 |
+
+12 review drafts and 12 escalations. The model treated every message as urgent. Explicit urgency and risk terms now determine priority. The vague Arabic case was misread as a negative complaint and still escalated. These are development scores. Test unseen dialects and subtle urgent cases before relying on them. Ollama 0.40.22, qwen3:1.7b CPU, prompt triage-1, 3614 reported tokens, 85.378 seconds total, zero provider fees. Hardware and electricity excluded. Failed calls record latency without unavailable token counts.
+
+## عرض عملي لأربع دقائق
+
+1. الدقيقة الأولى — اعرض صندوق الوارد وسجل العميل demo-1 ثم أضف رسالة تجريبية.
+2. الثانية — افتح الشكوى العاجلة والحالة الغامضة وقارن سبب الإحالة مع مسودة سعر الباقة ومصدرها.
+3. الثالثة — اختر طلب شراء وحدد مسؤولًا وموعدًا سابقًا. افتح المتابعات المستحقة ثم ألغِ التأكيد أولًا ووافق على المحاكاة بعد مراجعة النص.
+4. الرابعة — افتح سجل العمليات وأعد طلب Webhook مرتين ثم اعرض الاختبارات ونتائج الدقة.
+
+## المتبقي للمراجعة والتسليم
+
+راجع بيانات المنتجات والسياسات مع صاحب النشاط قبل تخصيصها. أي تكامل حقيقي يحتاج تفويضًا منفصلًا وآلية تحقق من هوية المراجع وموافقة صريحة لكل رسالة. لا توجد حسابات متصلة. حدّث التقرير أسبوعيًا مع سجل Git والعوائق والخطوات التالية. جهّز عرض نهاية الشهر وراجع الكود بنفسك. لم يُرفع المستودع ولم يُسجّل فيديو التسليم أو يُرسل تقرير. موعد نهاية التدريب بانتظار تأكيد الإدارة.

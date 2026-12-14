@@ -8,6 +8,13 @@ if(key.length<24)throw Error('Webhook key too short')
 const session=randomBytes(32).toString('hex')
 const equal=(a,b)=>Buffer.byteLength(a)===Buffer.byteLength(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b))
 const app=desk(process.env.DB_PATH||'desk.db')
+if(process.argv.includes('--demo')){
+ const lines=readFileSync('samples.txt','utf8').trim().split(/\r?\n/)
+ for(const i of [19,1,6,13,22,0,10,7]){
+  app.receive({channel:'test',event:'sample-'+i,customer:'demo-'+(i===7?1:i),
+   text:lines[i].split(' ').slice(4).join(' ')})
+ }
+}
 let busy=false
 async function drain(){
  if(busy)return
