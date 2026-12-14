@@ -1,0 +1,24 @@
+support en My account keeps signing me out every few minutes.
+sales ar أرسلوا لي عرض سعر يشمل التركيب لمكتبنا الجديد.
+product ar هل لديكم ضمان لمدة سنتين؟
+complaint en The courier left my package in the rain and ruined it.
+support ar ما عم بقدر أكمل الدفع، بتظهرلي رسالة خطأ.
+complaint ar تأخرت الشحنة عن الموعد المتفق عليه وأريد استعادة رسوم الشحن.
+sales en I'd like to purchase six annual memberships.
+product en How many devices are included in a family membership?
+complaint en I want to complain about how your staff handled my return.
+support ar الإشعارات ما بتوصلني من يومين رغم إنها مفعلة.
+product en Can nonprofits get a discount on the standard subscription?
+sales ar سجّل شركتنا بالخدمة وابعث لنا الفاتورة.
+product ar كم يوم يستغرق تجهيز الطلب عادة؟
+support en Can you walk me through connecting my calendar?
+sales en Please send a proposal for a private training session for our team.
+complaint ar فاتورتي فيها مبلغ زائد وأطالب برد الفرق.
+support en The search page freezes as soon as I type.
+product ar بأي ساعة بيفتح الفرع يوم السبت؟
+complaint ar الموظف أغلق الهاتف بوجهي وهذا تصرف غير مقبول.
+sales ar بدي أطلب ثلاث طابعات مع الحبر.
+support ar وين بلاقي خيار تعديل رقم الهاتف بحسابي؟
+product en Is there a minimum order quantity?
+sales en I'd like to book the afternoon workshop for two people.
+complaint en I'm extremely disappointed with the finish on the furniture.

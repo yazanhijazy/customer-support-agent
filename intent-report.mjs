@@ -1,15 +1,19 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
-const {rows,versions,model,sha256}=JSON.parse(readFileSync('intent-results.json'))
-const frozen=readFileSync('intent-set.txt','utf8').replaceAll('\r','').trim()
+const first=process.argv.includes('--first')
+const prefix=first?'intent':'validation'
+const rerun=process.argv.includes('--rerun')
+const source=prefix+(rerun?'-rerun':'-results')+'.json'
+const {rows,versions,model,sha256}=JSON.parse(readFileSync(source))
+const frozen=readFileSync(prefix+'-set.txt','utf8').replaceAll('\r','').trim()
 assert.equal(createHash('sha256').update(frozen).digest('hex'),sha256)
 assert.equal(rows.map(r=>[r.expected,r.language,r.text].join(' ')).join('\n'),frozen)
 const classes=['support','complaint','product','sales']
 const predictions=[...classes,'unknown']
-const lines=['# Intent comparison', '',model+' · '+rows.length+' synthetic cases · labels frozen in 6ab281c.',
+const lines=['# Intent comparison', '',model+' · '+rows.length+' synthetic cases · labels frozen in '+(first?'6ab281c':'8e69301')+'.',
  'Rows are expected classes. Columns are predictions. Unknown counts as an error. Raw measures prompt output. Final includes unchanged application rules.',
- '', 'See INTENT.md for definitions and intent-results.json for the complete inference records.','','## Accuracy','',
+ '', 'See INTENT.md for definitions and '+source+' for the complete inference records.','','## Accuracy','',
  '| Stage | Prompt | Correct | Arabic | English | Macro F1 |','|---|---|---|---|---|---|']
 const matrices=[],errors=[]
 for(const stage of ['raw','final']){
@@ -34,11 +38,11 @@ for(const stage of ['raw','final']){
   matrix.forEach((row,i)=>matrices.push('| '+[classes[i],...row].join(' | ')+' |'))
  }
 }
-errors.push('','## Cases with at least one error','','| ID | Message | Expected | Raw v1 | Raw v2 | Final v1 | Final v2 |','|---|---|---|---|---|---|---|')
+errors.push('','## Cases with at least one error','','| ID | Message | Expected | Raw v1 | Raw '+versions[1]+' | Final v1 | Final '+versions[1]+' |','|---|---|---|---|---|---|---|')
 for(const r of rows){
  const guesses=['raw','final'].flatMap(stage=>versions.map(v=>r[v][stage].intent))
  if(guesses.some(x=>x!==r.expected))errors.push('| '+[r.id,r.text,r.expected,...guesses].join(' | ')+' |')
 }
 const report=[...lines,...matrices,...errors,''].join('\n')
-writeFileSync('intent-report.md',report)
+writeFileSync(prefix+(rerun?'-rerun':'')+'-report.md',report)
 console.log(report)
