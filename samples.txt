@@ -1,0 +1,24 @@
+en sales neutral normal I want to buy Starter
+ar sales neutral normal أريد شراء الباقة الأساسية
+en sales neutral normal Please send a quote for ten seats
+ar sales neutral normal أحتاج عرض سعر لخمس رخص
+en sales neutral normal Can I subscribe today?
+ar sales neutral normal كيف أشترك في الخدمة؟
+en product neutral normal What is the Starter price?
+ar product neutral normal ما سعر الباقة الأساسية؟
+en product neutral normal How long is standard shipping?
+ar product neutral normal كم مدة الشحن العادي؟
+en product neutral normal Is a desktop version available?
+ar product neutral normal هل تتوفر نسخة للحاسوب؟
+en support neutral normal How do I reset my password?
+ar support neutral normal كيف أغير كلمة المرور؟
+en support neutral high Urgent help with login please
+ar support neutral high أحتاج مساعدة عاجلة في تسجيل الدخول
+en support neutral normal How can I change my profile photo?
+ar support neutral normal كيف أعدل صورة حسابي؟
+en complaint negative high My order is damaged, urgent help!
+ar complaint negative high شكوى عاجلة المنتج مكسور
+en complaint negative normal The service was terrible
+ar complaint negative normal الخدمة سيئة جدا
+en unknown neutral normal That thing?
+ar unknown neutral normal شو قصده؟

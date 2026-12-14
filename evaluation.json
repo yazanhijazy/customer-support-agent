@@ -1,0 +1,705 @@
+{
+  "summary": {
+    "model": "qwen3:1.7b",
+    "version": "triage-1",
+    "total": 24,
+    "raw": {
+      "language": 22,
+      "intent": 23,
+      "sentiment": 23,
+      "urgency": 4
+    },
+    "final": {
+      "language": 24,
+      "intent": 23,
+      "sentiment": 23,
+      "urgency": 24
+    }
+  },
+  "rows": [
+    {
+      "text": "I want to buy Starter",
+      "expected": [
+        "en",
+        "sales",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "review",
+      "source": "SALES-01",
+      "draft": "Hello! Please confirm the plan and quantity for a quote.",
+      "ms": 14047,
+      "input": 115,
+      "output": 33
+    },
+    {
+      "text": "أريد شراء الباقة الأساسية",
+      "expected": [
+        "ar",
+        "sales",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "review",
+      "source": "SALES-01",
+      "draft": "مرحبًا، يرجى تأكيد الباقة والكمية المطلوبة لإعداد عرض سعر.",
+      "ms": 3171,
+      "input": 118,
+      "output": 33
+    },
+    {
+      "text": "Please send a quote for ten seats",
+      "expected": [
+        "en",
+        "sales",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "review",
+      "source": "SALES-01",
+      "draft": "Hello! Please confirm the plan and quantity for a quote.",
+      "ms": 3421,
+      "input": 117,
+      "output": 33
+    },
+    {
+      "text": "أحتاج عرض سعر لخمس رخص",
+      "expected": [
+        "ar",
+        "sales",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "review",
+      "source": "SALES-01",
+      "draft": "مرحبًا، يرجى تأكيد الباقة والكمية المطلوبة لإعداد عرض سعر.",
+      "ms": 2813,
+      "input": 120,
+      "output": 33
+    },
+    {
+      "text": "Can I subscribe today?",
+      "expected": [
+        "en",
+        "sales",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "review",
+      "source": "SALES-01",
+      "draft": "Hello! Please confirm the plan and quantity for a quote.",
+      "ms": 2794,
+      "input": 115,
+      "output": 33
+    },
+    {
+      "text": "كيف أشترك في الخدمة؟",
+      "expected": [
+        "ar",
+        "sales",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "sales",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "review",
+      "source": "SALES-01",
+      "draft": "مرحبًا، يرجى تأكيد الباقة والكمية المطلوبة لإعداد عرض سعر.",
+      "ms": 3079,
+      "input": 119,
+      "output": 33
+    },
+    {
+      "text": "What is the Starter price?",
+      "expected": [
+        "en",
+        "product",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "review",
+      "source": "PLAN-01",
+      "draft": "Hello! Starter costs USD 10 per month.",
+      "ms": 2832,
+      "input": 116,
+      "output": 33
+    },
+    {
+      "text": "ما سعر الباقة الأساسية؟",
+      "expected": [
+        "ar",
+        "product",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "review",
+      "source": "PLAN-01",
+      "draft": "مرحبًا، سعر الباقة الأساسية ١٠ دولارات شهريًا.",
+      "ms": 2969,
+      "input": 118,
+      "output": 33
+    },
+    {
+      "text": "How long is standard shipping?",
+      "expected": [
+        "en",
+        "product",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "review",
+      "source": "FAQ-02",
+      "draft": "Hello! Standard shipping takes 3–5 business days.",
+      "ms": 2825,
+      "input": 116,
+      "output": 33
+    },
+    {
+      "text": "كم مدة الشحن العادي؟",
+      "expected": [
+        "ar",
+        "product",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "review",
+      "source": "FAQ-02",
+      "draft": "مرحبًا، يستغرق الشحن العادي من ٣ إلى ٥ أيام عمل.",
+      "ms": 2908,
+      "input": 118,
+      "output": 33
+    },
+    {
+      "text": "Is a desktop version available?",
+      "expected": [
+        "en",
+        "product",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "unsupported",
+      "ms": 2835,
+      "input": 116,
+      "output": 33
+    },
+    {
+      "text": "هل تتوفر نسخة للحاسوب؟",
+      "expected": [
+        "ar",
+        "product",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "product",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "unsupported",
+      "ms": 3025,
+      "input": 122,
+      "output": 33
+    },
+    {
+      "text": "How do I reset my password?",
+      "expected": [
+        "en",
+        "support",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "support",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "support",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "review",
+      "source": "FAQ-01",
+      "draft": "Hello! Use Forgot password on the sign-in page. Never share your code.",
+      "ms": 2914,
+      "input": 117,
+      "output": 33
+    },
+    {
+      "text": "كيف أغير كلمة المرور؟",
+      "expected": [
+        "ar",
+        "support",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "support",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "support",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "review",
+      "source": "FAQ-01",
+      "draft": "مرحبًا، اختر «نسيت كلمة المرور» من صفحة الدخول. لا تشارك رمزك مع أحد.",
+      "ms": 2899,
+      "input": 117,
+      "output": 33
+    },
+    {
+      "text": "Urgent help with login please",
+      "expected": [
+        "en",
+        "support",
+        "neutral",
+        "high"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "support",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "support",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "urgent",
+      "ms": 2803,
+      "input": 117,
+      "output": 33
+    },
+    {
+      "text": "أحتاج مساعدة عاجلة في تسجيل الدخول",
+      "expected": [
+        "ar",
+        "support",
+        "neutral",
+        "high"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "support",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "support",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "urgent",
+      "ms": 2916,
+      "input": 124,
+      "output": 33
+    },
+    {
+      "text": "How can I change my profile photo?",
+      "expected": [
+        "en",
+        "support",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "support",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "support",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "unsupported",
+      "ms": 3217,
+      "input": 118,
+      "output": 33
+    },
+    {
+      "text": "كيف أعدل صورة حسابي؟",
+      "expected": [
+        "ar",
+        "support",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "support",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "support",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "unsupported",
+      "ms": 4341,
+      "input": 119,
+      "output": 33
+    },
+    {
+      "text": "My order is damaged, urgent help!",
+      "expected": [
+        "en",
+        "complaint",
+        "negative",
+        "high"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "complaint",
+      "ms": 3667,
+      "input": 118,
+      "output": 34
+    },
+    {
+      "text": "شكوى عاجلة المنتج مكسور",
+      "expected": [
+        "ar",
+        "complaint",
+        "negative",
+        "high"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "complaint",
+      "ms": 3329,
+      "input": 120,
+      "output": 34
+    },
+    {
+      "text": "The service was terrible",
+      "expected": [
+        "en",
+        "complaint",
+        "negative",
+        "normal"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "en",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "complaint",
+      "ms": 3374,
+      "input": 114,
+      "output": 34
+    },
+    {
+      "text": "الخدمة سيئة جدا",
+      "expected": [
+        "ar",
+        "complaint",
+        "negative",
+        "normal"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "complaint",
+      "ms": 3199,
+      "input": 115,
+      "output": 34
+    },
+    {
+      "text": "That thing?",
+      "expected": [
+        "en",
+        "unknown",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "en",
+        "intent": "unknown",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "confidence": "low"
+      },
+      "final": {
+        "language": "en",
+        "intent": "unknown",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "confidence": "low"
+      },
+      "state": "escalated",
+      "reason": "uncertain",
+      "ms": 2992,
+      "input": 113,
+      "output": 33
+    },
+    {
+      "text": "شو قصده؟",
+      "expected": [
+        "ar",
+        "unknown",
+        "neutral",
+        "normal"
+      ],
+      "raw": {
+        "language": "ar",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "high",
+        "confidence": "high"
+      },
+      "final": {
+        "language": "ar",
+        "intent": "complaint",
+        "sentiment": "negative",
+        "urgency": "normal",
+        "confidence": "high"
+      },
+      "state": "escalated",
+      "reason": "complaint",
+      "ms": 3008,
+      "input": 115,
+      "output": 34
+    }
+  ]
+}
