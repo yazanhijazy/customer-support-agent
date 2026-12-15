@@ -4,12 +4,42 @@ import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import {randomBytes} from 'node:crypto'
 import {desk} from './desk.mjs'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {join} from 'node:path'
+import {tmpdir} from 'node:os'
 import {classify,route,reviewComplaint} from './ai.mjs'
 import {setTimeout as pause} from 'node:timers/promises'
 import {readFileSync} from 'node:fs'
 const msg={event:'001',customer:'demo',channel:'chat',text:'I want to buy Starter'}
 const classification={language:'en',intent:'sales',urgency:'normal',sentiment:'neutral',confidence:'high'}
 const mock=async()=>({classification})
+test('six frozen intent errors escalate without drafts or approval, including after restart',async t=>{
+ const {rows}=JSON.parse(readFileSync('confirmation-results.json','utf8'))
+ const errors=rows.filter(r=>r.expected!==r['triage-4'].final.intent)
+ assert.deepEqual(errors.map(r=>r.id),[3,4,12,18,19,21])
+ const dir=mkdtempSync(join(tmpdir(),'desk-review-'))
+ const path=join(dir,'review.db')
+ let d
+ t.after(()=>{d?.close();rmSync(dir,{recursive:true,force:true})})
+ const replay=async text=>({classification:errors.find(r=>r.text===text)['triage-4'].raw})
+ d=desk(path,replay)
+ for(const row of errors)d.receive({...msg,event:String(row.id),text:row.text})
+ while(await d.next()){}
+ d.close()
+ d=desk(path,replay)
+ const tickets=d.list()
+ assert.equal(tickets.length,6)
+ for(const row of errors){
+  const ticket=tickets.find(item=>item.event===String(row.id))
+  assert.deepEqual(ticket.result.classification,row['triage-4'].final)
+  assert.equal(ticket.state,'escalated')
+  assert.equal(ticket.result.draft,undefined)
+  assert.equal(ticket.result.source,undefined)
+  assert.equal(ticket.history.at(-1).action,'escalated')
+  assert.throws(()=>d.action({id:ticket.id,action:'approve_simulation',draft:'blocked'}),{status:409})
+ }
+ assert.ok(d.list().every(ticket=>ticket.state==='escalated'))
+})
 test('review is bounded, counts usage and only changes complaint to support',async()=>{
  const base={classification,input:20,output:5}
  assert.equal(await reviewComplaint('sample',base,()=>assert.fail()),base)
